@@ -1,0 +1,2 @@
+run_date,run_utc,run_et,rows,prices_found,ratings_found,poshmark_listings,errors,duration_s
+2026-12-01,2026-12-02 00:13 UTC,2026-12-01 19:13 EST,15,15,5,21,,148
