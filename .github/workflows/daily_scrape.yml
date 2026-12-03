@@ -2,9 +2,49 @@ name: Daily CeraVe scrape
 
 on:
   schedule:
-    # 02:35 UTC = 9:35 PM Eastern (EST, UTC-5), close to the Assignment 1 run at 9:36 PM.
-    # Cron is always UTC. GitHub may start scheduled runs a few minutes late.
-    - cron: "35 2 * * *"
+    # Cron is always UTC. Eastern Standard Time = UTC-5.
+    - cron: "35 2 * * *"   # main trigger:   02:35 UTC = 9:35 PM Eastern
+    - cron: "5 3 * * *"    # backup trigger: 03:05 UTC = 10:05 PM Eastern
+    # GitHub can start scheduled runs late or skip them under load. The backup run
+    # skips itself if a run after 9:30 PM Eastern already got 15/15 prices that day.
+  workflow_dispatch:       # "Run workflow" button for manual runs (always runs)
+
+concurrency:
+  group: daily-scrape      # runs wait for each other instead of overlapping,
+  cancel-in-progress: false  # so the backup sees the main run's saved log
+
+permissions:
+  contents: write          # lets the job commit the new data back to the repo
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Run scraper
+        run: python scrape_daily.py
+
+      - name: Save data to repo (runs even if the scrape check failed)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash || true
+          git add data logs
+          git commit -m "Scrape run $(date -u +'%Y-%m-%d %H:%M UTC') (${{ github.event_name }})" || echo "Nothing to commit"
+          git push
+
   workflow_dispatch:   # adds a "Run workflow" button for manual test runs
 
 permissions:
