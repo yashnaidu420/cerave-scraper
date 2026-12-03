@@ -8,17 +8,6 @@ Same products, retailers and rules as Assignment 1. Each run APPENDS to:
 
 Exit code 1 if fewer than 15 prices were found, so the scheduler marks the run as failed
 (GitHub emails the owner about failed scheduled runs). Data is still written either way.
-
-"""
-Daily CeraVe price and rating scraper (MKTG 539, Assignment 2, Task 1).
-
-Same products, retailers and rules as Assignment 1. Each run APPENDS to:
-  data/prices_daily.csv             15 rows per run (5 products x 3 retailers)
-  data/poshmark_listings_daily.csv  every Poshmark listing used in each run
-  logs/run_log.csv                  one line per run: time, rows, prices found, errors
-
-Exit code 1 if fewer than 15 prices were found, so the scheduler marks the run as failed
-(GitHub emails the owner about failed scheduled runs). Data is still written either way.
 """
 import csv
 import json
