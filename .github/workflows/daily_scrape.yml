@@ -5,6 +5,7 @@ on:
     # Cron is always UTC. Eastern Standard Time = UTC-5.
     - cron: "35 2 * * *"   # main trigger:   02:35 UTC = 9:35 PM Eastern
     - cron: "5 3 * * *"    # backup trigger: 03:05 UTC = 10:05 PM Eastern
+    - cron: "17 7,15 * * *"   # test triggers: 2:17 AM and 10:17 AM Eastern
     # GitHub can start scheduled runs late or skip them under load. The backup run
     # skips itself if a run after 9:30 PM Eastern already got 15/15 prices that day.
   workflow_dispatch:       # "Run workflow" button for manual runs (always runs)
