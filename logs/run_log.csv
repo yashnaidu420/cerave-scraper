@@ -4,3 +4,4 @@ run_date,run_utc,run_et,trigger,rows,prices_found,ratings_found,poshmark_listing
 2026-12-02,2026-12-03 00:50 UTC,2026-12-02 19:50 EST,workflow_dispatch,15,15,5,21,,143
 2026-12-02,2026-12-03 03:22 UTC,2026-12-02 22:22 EST,workflow_dispatch,15,15,5,21,,144
 2026-12-03,2026-12-04 02:56 UTC,2026-12-03 21:56 EST,workflow_dispatch,15,15,5,22,,145
+2026-12-04,2026-12-04 06:47 UTC,2026-12-04 01:47 EST,schedule,15,15,5,22,,148
