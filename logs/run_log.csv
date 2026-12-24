@@ -72,3 +72,4 @@ run_date,run_utc,run_et,trigger,rows,prices_found,ratings_found,poshmark_listing
 2026-12-24,2026-12-24 09:12 UTC,2026-12-24 04:12 EST,schedule,15,15,5,21,,152
 2026-12-24,2026-12-24 10:09 UTC,2026-12-24 05:09 EST,schedule,15,15,5,21,,150
 2026-12-24,2026-12-24 14:53 UTC,2026-12-24 09:53 EST,schedule,15,15,5,19,,148
+2026-12-24,2026-12-24 20:41 UTC,2026-12-24 15:41 EST,schedule,15,15,5,19,,155
